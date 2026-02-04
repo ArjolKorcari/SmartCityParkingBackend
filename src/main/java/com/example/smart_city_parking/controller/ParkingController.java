@@ -49,16 +49,20 @@ public class ParkingController {
     @PutMapping("/{id}")
     public ParkingArea update(
             @PathVariable Integer id,
-            @RequestBody ParkingArea updatedArea) {
+            @RequestBody ParkingAreaDTO dto) throws Exception {
 
         ParkingArea existing = service.getById(id);
 
-        existing.setName(updatedArea.getName());
-        existing.setType(updatedArea.getType());
-        existing.setTotalCapacity(updatedArea.getTotalCapacity());
-        existing.setAvailableSpaces(updatedArea.getAvailableSpaces());
-        existing.setPricePerHour(updatedArea.getPricePerHour());
-        existing.setGeometry(updatedArea.getGeometry());
+        existing.setName(dto.name);
+        existing.setType(dto.type);
+        existing.setTotalCapacity(dto.totalCapacity);
+        existing.setAvailableSpaces(dto.availableSpaces);
+        existing.setPricePerHour(dto.pricePerHour);
+
+        if (dto.geometry != null) {
+            String geoJson = new ObjectMapper().writeValueAsString(dto.geometry);
+            existing.setGeometry(GeometryUtil.geoJsonToPolygon(geoJson));
+        }
 
         return service.save(existing);
     }
@@ -137,12 +141,12 @@ public class ParkingController {
 
                 // Build properties
                 Map<String, Object> properties = new HashMap<>();
+                properties.put("id", area.getParkingAreaId());
                 properties.put("name", area.getName());
                 properties.put("type", area.getType());
                 properties.put("totalCapacity", area.getTotalCapacity());
                 properties.put("availableSpaces", area.getAvailableSpaces());
                 properties.put("pricePerHour", area.getPricePerHour());
-                // Add more if needed, e.g., id
 
                 // Build feature
                 Map<String, Object> feature = new HashMap<>();
