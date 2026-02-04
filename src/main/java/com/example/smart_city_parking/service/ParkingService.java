@@ -27,4 +27,24 @@ public class ParkingService {
     public List<ParkingArea> findNearby(double lat, double lng, double radius) {
         return repository.findNearby(lat, lng, radius);
     }
+
+
+    public ParkingArea getById(Integer id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Parking area not found"));
+    }
+
+    public void delete(Integer id) {
+        repository.deleteById(id);
+    }
+
+
+    public ParkingArea findNearestAvailable(double lat, double lng) {
+        return repository.findNearestAvailable(lat, lng);
+    }
+
+    public List<ParkingArea> findByType(String type) {
+        return repository.findByType(type);
+    }
+
 }

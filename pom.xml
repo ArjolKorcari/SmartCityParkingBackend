@@ -30,17 +30,17 @@
 		<java.version>17</java.version>
 	</properties>
 	<dependencies>
+
 		<!-- Spring Data JPA -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
 		</dependency>
 
-		<!-- Hibernate Spatial -->
+		<!-- Spring Boot Web -->
 		<dependency>
-			<groupId>org.hibernate.orm</groupId>
-			<artifactId>hibernate-spatial</artifactId>
-			<version>7.2.1.Final</version> <!-- Must match Hibernate Core -->
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 
 		<!-- PostgreSQL driver -->
@@ -51,18 +51,34 @@
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- Spring Boot Web -->
+		<!-- Hibernate Spatial -->
 		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
+			<groupId>org.hibernate.orm</groupId>
+			<artifactId>hibernate-spatial</artifactId>
+			<version>7.2.1.Final</version>
 		</dependency>
 
-		<!-- Spring Boot Test -->
+		<!-- JTS Core -->
+		<dependency>
+			<groupId>org.locationtech.jts</groupId>
+			<artifactId>jts-core</artifactId>
+			<version>1.20.0</version>
+		</dependency>
+
+		<!-- JTS GeoJSON support (THIS FIXES YOUR ERROR) -->
+		<dependency>
+			<groupId>org.locationtech.jts.io</groupId>
+			<artifactId>jts-io-common</artifactId>
+			<version>1.20.0</version>
+		</dependency>
+
+		<!-- Testing -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+
 	</dependencies>
 
 

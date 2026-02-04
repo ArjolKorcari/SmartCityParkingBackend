@@ -18,4 +18,16 @@ public interface ParkingAreaRepository extends JpaRepository<ParkingArea, Intege
         )
         """, nativeQuery = true)
     List<ParkingArea> findNearby(double lat, double lng, double radius);
+
+
+    @Query(value = """
+    SELECT * FROM parking_area
+    WHERE available_spaces > 0
+    ORDER BY geometry <-> ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)
+    LIMIT 1
+    """, nativeQuery = true)
+    ParkingArea findNearestAvailable(double lat, double lng);
+
+    List<ParkingArea> findByType(String type);
+
 }
